@@ -21,7 +21,9 @@ const createRentalRequestIntoDB = async ( payload: CreateRentalRequestPayload,te
       id: payload.propertyId,
     },
   });
-
+  if (property.landlordId === tenantId) {
+    throw new Error("You cannot submit a rental request for your own property.");
+  }
   
   if (property.status !== PropertyStatus.AVAILABLE) {
     throw new Error("Property is not available.");
